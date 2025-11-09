@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formatura CFSD/2025</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-color: #000; /* fundo preto sólido */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #F0E68C; /* cor caqui */
+    font-family: 'Orbitron', 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+  }
+
+  .contador {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bloco {
+    text-align: center;
+    min-width: 80px;
+  }
+
+  .numero {
+    font-size: 4rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 1rem;
+    color: #e8e1a6;
+    margin-top: 5px;
+    letter-spacing: 1px;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 20px;
+    color: #d9d39b;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 2rem;
+    }
+    .numero {
+      font-size: 2.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Formatura CFSD/2025</h1>
+
+  <div class="contador">
+    <div class="bloco">
+      <div class="numero" id="dias">00</div>
+      <div class="label">DIAS</div>
+    </div>
+    <div class="bloco">
+      <div class="numero" id="horas">00</div>
+      <div class="label">HORAS</div>
+    </div>
+    <div class="bloco">
+      <div class="numero" id="minutos">00</div>
+      <div class="label">MIN</div>
+    </div>
+    <div class="bloco">
+      <div class="numero" id="segundos">00</div>
+      <div class="label">SEG</div>
+    </div>
+  </div>
+
+  <footer>Rumo à conquista — a contagem já começou!</footer>
+
+  <script>
+    const dataAlvo = new Date("May 22, 2026 00:00:00").getTime();
+
+    const diasEl = document.getElementById("dias");
+    const horasEl = document.getElementById("horas");
+    const minutosEl = document.getElementById("minutos");
+    const segundosEl = document.getElementById("segundos");
+
+    function atualizarContagem() {
+      const agora = new Date().getTime();
+      const distancia = dataAlvo - agora;
+
+      if (distancia <= 0) {
+        document.body.innerHTML = "<h1>🎓 Chegou o grande dia da Formatura CFSD/2025! 🎉</h1>";
+        return;
+      }
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      diasEl.textContent = dias.toString().padStart(2, "0");
+      horasEl.textContent = horas.toString().padStart(2, "0");
+      minutosEl.textContent = minutos.toString().padStart(2, "0");
+      segundosEl.textContent = segundos.toString().padStart(2, "0");
+    }
+
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+  </script>
+</body>
+</html>
